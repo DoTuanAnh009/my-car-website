@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Carhub | Premium Car Listings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#5e626f",
+                        "surface-container-high": "#e0e9f8",
+                        "surface-variant": "#dae3f2",
+                        "primary": "#b42806",
+                        "inverse-primary": "#ffb4a3",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#b42806",
+                        "surface-container-low": "#eef4ff",
+                        "on-primary-container": "#5c0d00",
+                        "outline": "#8f7069",
+                        "surface": "#f8f9ff",
+                        "secondary-container": "#dbdfee",
+                        "on-background": "#131c27",
+                        "surface-container": "#e6eefe",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed": "#181c1e",
+                        "on-secondary-fixed": "#171c26",
+                        "surface-dim": "#d2dbea",
+                        "primary-container": "#ff5d39",
+                        "secondary-fixed-dim": "#c2c6d5",
+                        "on-secondary-fixed-variant": "#424753",
+                        "on-surface-variant": "#5a413b",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#909497",
+                        "primary-fixed-dim": "#ffb4a3",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary": "#595e6b",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#28313c",
+                        "surface-container-highest": "#dae3f2",
+                        "outline-variant": "#e3beb6",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#dee2f1",
+                        "tertiary-fixed": "#e0e3e6",
+                        "primary-fixed": "#ffdad2",
+                        "tertiary-fixed-dim": "#c3c7ca",
+                        "tertiary": "#5b5f62",
+                        "on-primary-fixed-variant": "#8b1900",
+                        "on-surface": "#131c27",
+                        "on-tertiary-fixed-variant": "#43474a",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#292d2f",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#3d0600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #b42806;
+            cursor: pointer;
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-background font-sans text-on-background">
+<!-- Shared TopNavBar -->
+<div class="relative flex h-auto w-full flex-col bg-[#fcf9f8] group/design-root overflow-x-hidden" style="--select-button-svg: url('data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724px%27 height=%2724px%27 fill=%27rgb(161,86,69)%27 viewBox=%270 0 256 256%27%3e%3cpath d=%27M181.66,170.34a8,8,0,0,1,0,11.32l-48,48a8,8,0,0,1-11.32,0l-48-48a8,8,0,0,1,11.32-11.32L128,212.69l42.34-42.35A8,8,0,0,1,181.66,170.34Zm-96-84.68L128,43.31l42.34,42.35a8,8,0,0,0,11.32-11.32l-48-48a8,8,0,0,0-11.32,0l-48,48A8,8,0,0,0,85.66,85.66Z%27%3e%3c/path%3e%3c/svg%3e');">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f4e9e6] px-10 py-3 bg-white">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#1d0f0c]">
+<div class="size-6 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#1d0f0c] text-lg font-bold leading-tight tracking-[-0.015em]">Carhub</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#a15645] flex border-none bg-[#f4e9e6] items-center justify-center pl-4 rounded-l-lg border-r-0" data-icon="search" data-size="24px" data-weight="regular">
+<span class="material-symbols-outlined">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#1d0f0c] focus:outline-0 focus:ring-0 border-none bg-[#f4e9e6] focus:border-none h-full placeholder:text-[#a15645] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search cars..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-primary text-sm font-bold border-b-2 border-primary leading-normal" href="#">Inventory</a>
+<a class="text-[#1d0f0c] text-sm font-medium leading-normal hover:text-primary" href="#">Sell</a>
+<a class="text-[#1d0f0c] text-sm font-medium leading-normal hover:text-primary" href="#">Financing</a>
+<a class="text-[#1d0f0c] text-sm font-medium leading-normal hover:text-primary" href="#">Contact</a>
+</div>
+<div class="flex gap-2">
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#f4e9e6] text-[#1d0f0c] gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<div class="text-[#1d0f0c]" data-icon="notifications" data-size="20px" data-weight="regular">
+<span class="material-symbols-outlined">notifications</span>
+</div>
+</button>
+<button class="flex max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 bg-[#f4e9e6] text-[#1d0f0c] gap-2 text-sm font-bold leading-normal tracking-[0.015em] min-w-0 px-2.5">
+<div class="text-[#1d0f0c]" data-icon="person" data-size="20px" data-weight="regular">
+<span class="material-symbols-outlined">person</span>
+</div>
+</button>
+</div>
+</div>
+</header>
+</div>
+<!-- Main Content Area -->
+<main class="max-w-[1440px] mx-auto px-10 py-8 grid grid-cols-12 gap-8">
+<!-- Sidebar Filters -->
+<aside class="col-span-3 flex flex-col gap-6">
+<div class="bg-white rounded-xl p-6 border border-outline-variant shadow-sm">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-on-background text-lg font-bold">Filters</h3>
+<button class="text-primary text-sm font-semibold hover:underline">Clear all</button>
+</div>
+<!-- Search Location -->
+<div class="mb-6">
+<p class="text-on-surface-variant text-sm font-bold mb-3">Location</p>
+<select class="w-full h-12 rounded-lg border-outline-variant bg-surface-container-lowest text-on-surface focus:ring-primary focus:border-primary px-4">
+<option>All Locations</option>
+<option>New York, NY</option>
+<option>Los Angeles, CA</option>
+<option>Chicago, IL</option>
+</select>
+</div>
+<div class="space-y-4">
+<!-- Body Type -->
+<details class="group" open="">
+<summary class="flex items-center justify-between cursor-pointer list-none py-2 border-b border-outline-variant">
+<span class="text-on-surface font-bold text-sm uppercase tracking-wider">Body Type</span>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-4 grid grid-cols-2 gap-2">
+<label class="flex items-center gap-2 text-sm p-2 bg-surface-container rounded-lg cursor-pointer hover:bg-surface-variant border border-transparent has-[:checked]:border-primary transition-colors">
+<input checked="" class="rounded text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span>Sedan</span>
+</label>
+<label class="flex items-center gap-2 text-sm p-2 bg-surface-container rounded-lg cursor-pointer hover:bg-surface-variant transition-colors">
+<input class="rounded text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span>SUV</span>
+</label>
+<label class="flex items-center gap-2 text-sm p-2 bg-surface-container rounded-lg cursor-pointer hover:bg-surface-variant transition-colors">
+<input class="rounded text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span>Coupe</span>
+</label>
+<label class="flex items-center gap-2 text-sm p-2 bg-surface-container rounded-lg cursor-pointer hover:bg-surface-variant transition-colors">
+<input class="rounded text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+<span>Hatchback</span>
+</label>
+</div>
+</details>
+<!-- Price Range -->
+<details class="group" open="">
+<summary class="flex items-center justify-between cursor-pointer list-none py-2 border-b border-outline-variant">
+<span class="text-on-surface font-bold text-sm uppercase tracking-wider">Price Range</span>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-4 px-2">
+<div class="flex justify-between text-sm font-bold text-primary mb-2">
+<span>$5,000</span>
+<span>$150,000+</span>
+</div>
+<input class="w-full h-2 bg-surface-container-high rounded-lg appearance-none cursor-pointer accent-primary price-slider" max="150000" min="5000" step="1000" type="range"/>
+<div class="flex gap-2 mt-4">
+<input class="w-1/2 h-10 text-xs border-outline-variant rounded-lg bg-surface-container-lowest" placeholder="Min" type="text"/>
+<input class="w-1/2 h-10 text-xs border-outline-variant rounded-lg bg-surface-container-lowest" placeholder="Max" type="text"/>
+</div>
+</div>
+</details>
+<!-- Make & Model -->
+<details class="group">
+<summary class="flex items-center justify-between cursor-pointer list-none py-2 border-b border-outline-variant">
+<span class="text-on-surface font-bold text-sm uppercase tracking-wider">Make &amp; Model</span>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-4 space-y-2">
+<input class="w-full h-10 text-sm border-outline-variant rounded-lg mb-2" placeholder="Search Brand" type="text"/>
+<label class="flex items-center gap-2 text-sm"><input class="rounded text-primary" type="checkbox"/> Tesla (12)</label>
+<label class="flex items-center gap-2 text-sm"><input class="rounded text-primary" type="checkbox"/> BMW (45)</label>
+<label class="flex items-center gap-2 text-sm"><input class="rounded text-primary" type="checkbox"/> Audi (32)</label>
+</div>
+</details>
+<!-- Transmission -->
+<details class="group">
+<summary class="flex items-center justify-between cursor-pointer list-none py-2 border-b border-outline-variant">
+<span class="text-on-surface font-bold text-sm uppercase tracking-wider">Transmission</span>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-4 flex flex-wrap gap-2">
+<span class="px-4 py-2 bg-surface-container-high rounded-full text-xs font-bold cursor-pointer hover:bg-primary hover:text-white transition-colors">Automatic</span>
+<span class="px-4 py-2 bg-surface-container-high rounded-full text-xs font-bold cursor-pointer hover:bg-primary hover:text-white transition-colors">Manual</span>
+</div>
+</details>
+<!-- Fuel Type -->
+<details class="group">
+<summary class="flex items-center justify-between cursor-pointer list-none py-2 border-b border-outline-variant">
+<span class="text-on-surface font-bold text-sm uppercase tracking-wider">Fuel Type</span>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180">expand_more</span>
+</summary>
+<div class="pt-4 space-y-2">
+<label class="flex items-center gap-2 text-sm"><input class="rounded text-primary" type="checkbox"/> Gasoline</label>
+<label class="flex items-center gap-2 text-sm"><input class="rounded text-primary" type="checkbox"/> Electric</label>
+<label class="flex items-center gap-2 text-sm"><input class="rounded text-primary" type="checkbox"/> Hybrid</label>
+</div>
+</details>
+</div>
+<button class="w-full mt-8 h-12 bg-primary text-white font-bold rounded-lg hover:bg-on-primary-fixed-variant transition-colors">
+                    Apply 456 Results
+                </button>
+</div>
+</aside>
+<!-- Main Listings Section -->
+<section class="col-span-9">
+<!-- Sorting and View Controls -->
+<div class="flex items-center justify-between mb-8 bg-white p-4 rounded-xl border border-outline-variant shadow-sm">
+<div class="flex items-center gap-2">
+<span class="text-on-surface-variant text-sm">Showing 1-12 of 456 cars in <span class="font-bold text-on-background">New York</span></span>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-on-surface-variant">Sort by:</span>
+<select class="h-10 text-sm font-bold border-none bg-surface-container rounded-lg focus:ring-0">
+<option>Newest Listings</option>
+<option>Price: Low to High</option>
+<option>Price: High to Low</option>
+<option>Mileage: Low to High</option>
+</select>
+</div>
+<div class="flex border border-outline-variant rounded-lg overflow-hidden">
+<button class="p-2 bg-surface-container-high text-primary">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<button class="p-2 bg-white text-on-surface-variant hover:bg-surface-container">
+<span class="material-symbols-outlined">view_list</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Car Grid -->
+<div class="grid grid-cols-3 gap-6">
+<!-- Car Card 1 -->
+<article class="bg-white rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A side-profile shot of a sleek 2023 Tesla Model S in deep midnight blue parked on a modern urban street at sunset. The warm golden hour light reflects off the polished metallic body. The overall aesthetic is professional, high-performance, and minimalist, following a corporate modern style with clean lines and premium automotive photography lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbH8mRBiPGsTlrt1GujYkfYij7o4GZrCwNoWxKoRTNJFt4nx9BQYHznL3sMsHP7IMnqn5dzLlG3B0oyQU4Y_Tesf5fv6vH4y_qblPYsSXTTv7OUzl6xr1zBgy4-8vi8xWYPTncb8WZIGR6WubS4iXan5NOr_wTWUaifYRg9UqFzEpoCfuuHookBM0zlRYjdnfz9uZgC6QFu2QSOtUcIhX8KQYj45ouRk1FVnsxeAyaWKMcMI5hOetflrQRbyFJRasDVwTwjBrTgUU"/>
+<div class="absolute top-3 left-3 flex flex-col gap-2">
+<span class="px-3 py-1 bg-primary text-white text-[10px] font-bold uppercase rounded-full tracking-wider">Premium</span>
+<span class="px-3 py-1 bg-on-background text-white text-[10px] font-bold uppercase rounded-full tracking-wider">Electric</span>
+</div>
+<button class="absolute top-3 right-3 p-2 bg-white/80 rounded-full text-on-background hover:text-primary backdrop-blur-sm">
+<span class="material-symbols-outlined" data-weight="regular">favorite</span>
+</button>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-on-background font-bold text-lg leading-tight">Tesla Model S Long Range</h4>
+<span class="text-primary font-extrabold text-xl">$89,490</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">2023 • Plaid AWD</p>
+<div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-4">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">speed</span>
+<span class="text-[10px] text-on-surface-variant font-medium">12,400 mi</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">settings</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Auto</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">bolt</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Electric</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Car Card 2 -->
+<article class="bg-white rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A professional front-angle studio shot of a silver BMW M5 Competition sitting against a soft grey background. The lighting is diffused and sophisticated, highlighting the sharp aerodynamic lines and aggressive front grille. The image conveys a sense of corporate luxury and technical precision, using a clean light-mode aesthetic with high-key illumination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnpYtRhRdR2B2JobF36LQLNlNTow-DQys5nSNP-5YfQEilPo0Ns3-_yUjDZCOqsenfBV7d5GUrytmM2ix1LPzByNxmm1cBeaAuom4LBYl5RxKLJjytwfqIUVtbWijdMvQqQCmdW680bSkdscsc6Cde-10laETSmFhujw38xpNv6Uj1efFwRWg83q-bNQ33DJmjZYVPwoEiPt4fAqodZ0js_5AFUSQoY4KIfYENPd74k3TSyhpstg5tmKTyxM4n612J1nDpfMA9AjI"/>
+<div class="absolute top-3 left-3 flex flex-col gap-2">
+<span class="px-3 py-1 bg-on-background text-white text-[10px] font-bold uppercase rounded-full tracking-wider">Certified</span>
+</div>
+<button class="absolute top-3 right-3 p-2 bg-white/80 rounded-full text-on-background hover:text-primary backdrop-blur-sm">
+<span class="material-symbols-outlined" data-weight="regular">favorite</span>
+</button>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-on-background font-bold text-lg leading-tight">BMW M5 Competition</h4>
+<span class="text-primary font-extrabold text-xl">$105,900</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">2022 • Performance Package</p>
+<div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-4">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">speed</span>
+<span class="text-[10px] text-on-surface-variant font-medium">8,150 mi</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">settings</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Auto</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">local_gas_station</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Gasoline</span>
+</div>
+</div>
+</div>
+</article>
+<!-- Car Card 3 -->
+<article class="bg-white rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A 2021 Audi RS7 in matte grey parked on a scenic mountain road during the blue hour. The lighting is moody and cool-toned, with the car's LED headlights glowing sharply. The image captures a powerful, active mood with high technical detail and a sophisticated color palette of deep navies and muted greys." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLahXu0rts6_1RrIK4qeAliNEbw03qn44Sc6TmAa-TZ7oploUmGmvuin4SbrbE6bUFw6Mbe9vaZ7W5a7sY5swVUYrGFJf394U1pJ-mzUVDs2d1vFeJUYWZ34eowHwlblKd44JNk1kqAA-9kbsPH9GB2m2PeucU_o5F8-MKAMu2eHpVvtHOtb3vpQS925YBoG72zNxhVBBAgIQ4lWp8VqTcIMk-5TcUD6_Naf_5dTnT-3-TF0z5MtHTYZyoDJ_Nkt_fSEuIriGkIa4"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 rounded-full text-on-background hover:text-primary backdrop-blur-sm">
+<span class="material-symbols-outlined" data-weight="regular">favorite</span>
+</button>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-on-background font-bold text-lg leading-tight">Audi RS7 Sportback</h4>
+<span class="text-primary font-extrabold text-xl">$118,000</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">2021 • Vorsprung Edition</p>
+<div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-4">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">speed</span>
+<span class="text-[10px] text-on-surface-variant font-medium">15,600 mi</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">settings</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Auto</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">local_gas_station</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Gasoline</span>
+</div>
+</div>
+</div>
+</article>
+<!-- More Cards Repeat... -->
+<article class="bg-white rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A clean, white Porsche 911 Carrera parked in a high-end showroom with polished concrete floors and bright, overhead gallery lighting. The reflection of the car is visible on the floor, creating a symmetrical and professional visual. The aesthetic is corporate and modern, emphasizing clarity, luxury, and high-performance engineering." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnLnrGwVmNYClz5AJGp1jOW-zK2cfhDebRGYdwuoS_3AziCnIAtHbqsIzebCELlhtBX3sfA2vMxsBp640zb9GgV-QtPXIMJiS7GN8fV6Cyy3GWqb09bNeN8nLuCpbOhLqQrj7xcfgImLjjlNEET0eLvX4bm-zQfwyqJYn-QA8uEaX6Ga7Tb8hq34M9K3chnHkrSObyTnlRzZpLLgrwEnyf0hMNtIWfn-Gfyvxg_lNcXePylh9t4TPzCHjQ5G6drBVjJDGBAGIQJPw"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 rounded-full text-on-background hover:text-primary backdrop-blur-sm">
+<span class="material-symbols-outlined" data-weight="regular">favorite</span>
+</button>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-on-background font-bold text-lg leading-tight">Porsche 911 Carrera</h4>
+<span class="text-primary font-extrabold text-xl">$125,500</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">2023 • Sport Chrono</p>
+<div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-4">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">speed</span>
+<span class="text-[10px] text-on-surface-variant font-medium">2,300 mi</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">settings</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Manual</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">local_gas_station</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Gasoline</span>
+</div>
+</div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A dark metallic grey Mercedes-Benz S-Class driving smoothly through a modern city canyon at dusk. The city lights are blurred in the background, creating a dynamic sense of motion. The lighting highlights the sleek, luxurious curves of the executive sedan. The mood is authoritative and elite, utilizing deep navy and cool grey tones for a premium feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq6qOyYfEgT2W7MDCoNJWUBdQRG5rzV9omEXBmY5-rDVCLScSg8XCC0XWTM1ZVEXK7zK51CYOL34fCn6bTFyZvXWdW-tIDAnsJkxPH74O-D_ne0nMOu9T7zabQgL_WDlgHfp3tkITLQ66q_OEbM1hhE3-fw8MP-jeKMqONPCigzDoAkpjWbbHEkWOKMlquxUNqEcEjoo8PiB3xBLMuweJE_fv3dB-K6syCqd4gp64jJcu3W2M4w-lYrDX_66kN_E01AcCauBuAitE"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 rounded-full text-on-background hover:text-primary backdrop-blur-sm">
+<span class="material-symbols-outlined" data-weight="regular">favorite</span>
+</button>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-on-background font-bold text-lg leading-tight">Mercedes-Benz S 580</h4>
+<span class="text-primary font-extrabold text-xl">$114,300</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">2022 • Executive Line</p>
+<div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-4">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">speed</span>
+<span class="text-[10px] text-on-surface-variant font-medium">18,200 mi</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">settings</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Auto</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">local_gas_station</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Hybrid</span>
+</div>
+</div>
+</div>
+</article>
+<article class="bg-white rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-all group">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A vivid orange McLaren 720S positioned on a dry salt flat under a clear blue sky. The stark contrast between the bright orange car and the white ground creates a high-performance, energetic mood. The lighting is direct and bright, emphasizing the car's aggressive carbon fiber details. The style is modern, active, and focused on high-end automotive luxury." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBsSweqL-u_BdLQ4jGh9gf8bngmc6mfqQ_1hLw99KCGi8iMlpFEkgrr8yuk69qvKffiuTF_dSUpU-AO25fTdM-riT2qY-Dq5iE0yw-vWa-Wd-md_t37sTDB0wGIdyJ4Wsk-DFi8XDQ4sWjTEChYhj_iZji_jHCvUly67wclmcMyMT9WfWZ_PwQ5yvZXOudwgYCR83xHCRbQI_yF1ehIZfI0ZteJWRqyUaNMWF_QwBmwgbAj7w0PInpyzsUkc3GNTS09C7BiqrdbMGY"/>
+<button class="absolute top-3 right-3 p-2 bg-white/80 rounded-full text-on-background hover:text-primary backdrop-blur-sm">
+<span class="material-symbols-outlined" data-weight="regular">favorite</span>
+</button>
+</div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="text-on-background font-bold text-lg leading-tight">McLaren 720S Spider</h4>
+<span class="text-primary font-extrabold text-xl">$295,000</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4">2021 • Performance Spec</p>
+<div class="grid grid-cols-3 gap-2 border-t border-outline-variant pt-4">
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">speed</span>
+<span class="text-[10px] text-on-surface-variant font-medium">4,500 mi</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">settings</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Auto</span>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">local_gas_station</span>
+<span class="text-[10px] text-on-surface-variant font-medium">Gasoline</span>
+</div>
+</div>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<nav class="flex items-center justify-center gap-2 mt-12">
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant bg-white text-on-surface hover:border-primary hover:text-primary">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg bg-primary text-white font-bold">1</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant bg-white text-on-surface hover:border-primary hover:text-primary">2</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant bg-white text-on-surface hover:border-primary hover:text-primary">3</button>
+<span class="px-2 text-on-surface-variant">...</span>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant bg-white text-on-surface hover:border-primary hover:text-primary">12</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-lg border border-outline-variant bg-white text-on-surface hover:border-primary hover:text-primary">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</nav>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-on-background text-white mt-20 py-16 px-10">
+<div class="max-w-[1440px] mx-auto grid grid-cols-4 gap-12">
+<div class="col-span-1">
+<div class="flex items-center gap-3 mb-6">
+<div class="size-8 text-primary">
+<svg fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill-rule="evenodd"></path>
+</svg>
+</div>
+<span class="text-2xl font-bold">Carhub</span>
+</div>
+<p class="text-surface-variant text-sm leading-relaxed mb-8">The most trusted premium automotive marketplace for serious buyers and enthusiasts.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">share</span>
+</a>
+<a class="w-10 h-10 rounded-full bg-secondary flex items-center justify-center hover:bg-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">public</span>
+</a>
+</div>
+</div>
+<div>
+<h5 class="font-bold text-lg mb-6">Marketplace</h5>
+<ul class="space-y-4 text-surface-variant text-sm">
+<li><a class="hover:text-primary" href="#">All Inventory</a></li>
+<li><a class="hover:text-primary" href="#">Certified Pre-owned</a></li>
+<li><a class="hover:text-primary" href="#">Electric Vehicles</a></li>
+<li><a class="hover:text-primary" href="#">New Arrivals</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-lg mb-6">Company</h5>
+<ul class="space-y-4 text-surface-variant text-sm">
+<li><a class="hover:text-primary" href="#">About Us</a></li>
+<li><a class="hover:text-primary" href="#">Carhub Careers</a></li>
+<li><a class="hover:text-primary" href="#">Press Room</a></li>
+<li><a class="hover:text-primary" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-bold text-lg mb-6">Stay Updated</h5>
+<p class="text-surface-variant text-sm mb-4">Get the latest listing alerts and car news.</p>
+<div class="flex gap-2">
+<input class="bg-secondary/20 border-secondary-container rounded-lg h-12 flex-1 text-sm focus:ring-primary focus:border-primary" placeholder="Email address" type="email"/>
+<button class="bg-primary px-4 rounded-lg font-bold hover:bg-on-primary-fixed-variant transition-colors">Join</button>
+</div>
+</div>
+</div>
+<div class="max-w-[1440px] mx-auto border-t border-secondary mt-16 pt-8 flex justify-between text-[12px] text-surface-variant">
+<span>© 2024 Carhub Marketplace. All rights reserved.</span>
+<div class="flex gap-8">
+<a class="hover:text-primary" href="#">Privacy Policy</a>
+<a class="hover:text-primary" href="#">Terms of Service</a>
+<a class="hover:text-primary" href="#">Cookie Settings</a>
+</div>
+</div>
+</footer>
+</body></html>

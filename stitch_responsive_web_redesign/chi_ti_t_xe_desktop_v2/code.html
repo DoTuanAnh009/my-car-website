@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-container": "#5e626f",
+                        "surface-container-high": "#e0e9f8",
+                        "surface-variant": "#dae3f2",
+                        "primary": "#b42806",
+                        "inverse-primary": "#ffb4a3",
+                        "on-tertiary": "#ffffff",
+                        "surface-tint": "#b42806",
+                        "surface-container-low": "#eef4ff",
+                        "on-primary-container": "#5c0d00",
+                        "outline": "#8f7069",
+                        "surface": "#f8f9ff",
+                        "secondary-container": "#dbdfee",
+                        "on-background": "#131c27",
+                        "surface-container": "#e6eefe",
+                        "background": "#f8f9ff",
+                        "on-tertiary-fixed": "#181c1e",
+                        "on-secondary-fixed": "#171c26",
+                        "surface-dim": "#d2dbea",
+                        "primary-container": "#ff5d39",
+                        "secondary-fixed-dim": "#c2c6d5",
+                        "on-secondary-fixed-variant": "#424753",
+                        "on-surface-variant": "#5a413b",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#909497",
+                        "primary-fixed-dim": "#ffb4a3",
+                        "surface-bright": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "secondary": "#595e6b",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#28313c",
+                        "surface-container-highest": "#dae3f2",
+                        "outline-variant": "#e3beb6",
+                        "on-error": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#dee2f1",
+                        "tertiary-fixed": "#e0e3e6",
+                        "primary-fixed": "#ffdad2",
+                        "tertiary-fixed-dim": "#c3c7ca",
+                        "tertiary": "#5b5f62",
+                        "on-primary-fixed-variant": "#8b1900",
+                        "on-surface": "#131c27",
+                        "on-tertiary-fixed-variant": "#43474a",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-container": "#292d2f",
+                        "inverse-on-surface": "#eaf1ff",
+                        "on-primary-fixed": "#3d0600"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "1.5rem",
+                        "section-padding": "5rem",
+                        "container-max": "1280px",
+                        "card-gap": "1.5rem",
+                        "margin-mobile": "1rem"
+                    },
+                    "fontFamily": {
+                        "sans": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sticky-card {
+            position: sticky;
+            top: 2rem;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-sans">
+<!-- Shared TopNavBar Component -->
+<div class="relative flex h-auto w-full flex-col bg-[#fcf9f8] group/design-root overflow-x-hidden" style='font-family: "Plus Jakarta Sans", "Noto Sans", sans-serif;'>
+<div class="layout-container flex h-full grow flex-col">
+<div class="px-40 flex flex-1 justify-center py-5">
+<div class="layout-content-container flex flex-col max-w-[1280px] flex-1">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f4e9e6] px-10 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#1d0f0c]">
+<div class="size-4">
+<svg fill="none" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill="currentColor" fill-rule="evenodd"></path>
+</svg>
+</div>
+<h2 class="text-[#1d0f0c] text-lg font-bold leading-tight tracking-[-0.015em]">Carhub</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#a15645] flex border-none bg-[#f4e9e6] items-center justify-center pl-4 rounded-l-lg border-r-0" data-icon="MagnifyingGlass" data-size="24px" data-weight="regular">
+<svg fill="currentColor" height="24px" viewbox="0 0 256 256" width="24px" xmlns="http://www.w3.org/2000/svg">
+<path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"></path>
+</svg>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#1d0f0c] focus:outline-0 focus:ring-0 border-none bg-[#f4e9e6] focus:border-none h-full placeholder:text-[#a15645] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search" value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="flex items-center gap-9">
+<a class="text-[#1d0f0c] text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Buy Car</a>
+<a class="text-[#1d0f0c] text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Sell Car</a>
+<a class="text-[#1d0f0c] text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">Services</a>
+<a class="text-[#1d0f0c] text-sm font-medium leading-normal hover:text-primary transition-colors" href="#">About</a>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-[#ff5d39] text-[#fcf9f8] text-sm font-bold leading-normal tracking-[0.015em]">
+<span class="truncate">Sign In</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="A professional profile headshot of a businessperson against a neutral studio background, maintaining the high-performance and corporate aesthetic of the Carhub brand. The lighting is soft and flattering, reflecting a sense of trust and accessibility. The color palette is composed of natural skin tones and a soft grey background that complements the UI's clean light-mode design." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCwgUm_gLDTATAxiqRlOwMencMvdDX3AteZLi-0BPbi6xJeDPE5GpvjTsbGm9ro0TGUqN5XlYUkrqMzDdgO6olOS6elsVyCPPkyPHf2ImtNlhTxeJSTihYnbmjC2hNxmTcNmoREpeMQsP_wba8Cn00mAd9B4KVnMhueyBhLcsTrJx4lCW3JtS87kD8lQrP8I8EZSf0Rg4l97xw50cHIQgvNd4bLjRy2M_jXXv6aZQzhmcqOtS1e2zHpikkgR75gN0W7wdjZ7c5vzk8");'></div>
+</div>
+</header>
+<div class="flex flex-wrap gap-2 p-4">
+<a class="text-[#a15645] text-base font-medium leading-normal" href="#">Home</a>
+<span class="text-[#a15645] text-base font-medium leading-normal">/</span>
+<a class="text-[#a15645] text-base font-medium leading-normal" href="#">Used Cars</a>
+<span class="text-[#a15645] text-base font-medium leading-normal">/</span>
+<span class="text-[#1d0f0c] text-base font-medium leading-normal">Tesla Model 3</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<main class="max-w-[1280px] mx-auto px-4 lg:px-40 pb-20">
+<!-- Gallery Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-2 mb-8 rounded-xl overflow-hidden shadow-sm">
+<div class="lg:col-span-2 h-[400px] lg:h-[600px] bg-center bg-cover" data-alt="A high-resolution, three-quarter front view of a sleek 2023 Tesla Model 3 Performance in Midnight Silver Metallic parked in a modern, sunlit architectural plaza in San Francisco. The lighting is bright and clear, highlighting the vehicle's aerodynamic lines and premium finish. The overall mood is sophisticated and futuristic, aligning with the brand's authoritative and active identity. Energetic orange accents from the UI are subtly reflected in the ambient urban environment." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAEiGoYBryKOjGNbPpit8afEL7BrImFVMjyFVEiGc8WaiNU6JpGaiaY3b0Ie-MCTpdI-K_yZL4Z7K4-UTgbttGju0e4ACvBRqoYMfDEQisPUqAFiD-fhrp07pI27_xuUF0Jspm4-cHbCwgqrfVCVfX3Sjv1fd2IxSj3H7_Kjg7fHcVvHVD7SDoGIUqQGSMuSnZH0rJ8JRmdnrm4aM4Xa2BzQfprvZ8ieGaM2SMjd1mhctAEXTtuUx1EYIoW2t-3NPO72iLuaV685vs");'></div>
+<div class="grid grid-cols-2 lg:grid-cols-1 gap-2 h-full">
+<div class="h-full bg-center bg-cover" data-alt="A detailed close-up shot of the Tesla Model 3 interior, focusing on the minimalist dashboard and the large central touchscreen interface. The clean white vegan leather seats contrast beautifully against the dark wood trim. The lighting is soft and even, emphasizing the premium quality and technical precision of the car's interior design. The aesthetic is modern and high-utility, mirroring the corporate clarity of the Carhub design system." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCWzZXpXROmmXBs11JeGm9XKy1Jag3cmP6ghVOBF_RVWmYn9pDCNafxNUNp8h3cqQbleY5smKqWojXDHyqvCOCKzEtYSQDK0HGFQ_83XcI4s7Fpcmvt4R2CHsKjkFIhXWtShy6P06xCgtWhxRqcKB0C-nPpj2yk6E9ritNQCPmugm3D0UKjmGTb3LJhcbdxULOupXXW6CWErrI655wg263z4-C_UuNps71Dhtw1PkptR-_o-Yi-yiaIq9giGdw4snEsolndmsykc6w");'></div>
+<div class="h-full bg-center bg-cover" data-alt="A macro detail shot of the Tesla Performance alloy wheels and red brake calipers, captured in sharp focus against a blurred asphalt texture. The lighting highlights the metallic sheen and the high-performance nature of the vehicle. This image reinforces the brand's energetic and professional edge, utilizing a sophisticated palette of deep greys and vibrant red accents that harmonize with the interface's primary orange." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzH0qE6J_l3UkwtwHWQfiJcch5oMqPPQDQw3QORPMHJlJAPuAMxobaI_J7fbK2zB0yI1aw86qVJCKQb2puiY-XI15Ccud5YdONCNFIgwKPv5ukEGQjRQvP5poGEXBAA0g2j6kx1RdE4F-6RG2Q68V6Xa_G9myyrr_NE7PDCG8jvxQMs9AIuHUmvoHTJ4ZPyytY13fpZGS-HLVP1j8hRHmpb38Pj4_C1x-dXmxoIidUGz0UTJbzOYmCqRm8oS0kgCPO43-SgQywBKU");'></div>
+</div>
+</div>
+<div class="flex flex-col lg:flex-row gap-8">
+<!-- Left Content Area -->
+<div class="flex-1 space-y-10">
+<!-- Title & Basic Info -->
+<section>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h1 class="text-on-background text-4xl font-black leading-tight tracking-[-0.033em] mb-2">2023 Tesla Model 3 Performance</h1>
+<div class="flex items-center gap-4 text-on-secondary-container">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-lg" data-icon="speed">speed</span> 12,500 miles</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-lg" data-icon="location_on">location_on</span> San Francisco, CA</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-lg" data-icon="ev_station">ev_station</span> Electric</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+</button>
+<button class="p-2 rounded-full border border-outline-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Specifications Grid -->
+<section>
+<h3 class="text-headline-md mb-6">Specifications</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm text-on-secondary-container uppercase mb-1">Drivetrain</p>
+<p class="text-body-md font-bold">AWD</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm text-on-secondary-container uppercase mb-1">Transmission</p>
+<p class="text-body-md font-bold">Automatic</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm text-on-secondary-container uppercase mb-1">Exterior Color</p>
+<p class="text-body-md font-bold">Midnight Gray</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm text-on-secondary-container uppercase mb-1">Interior Color</p>
+<p class="text-body-md font-bold">Black</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm text-on-secondary-container uppercase mb-1">Top Speed</p>
+<p class="text-body-md font-bold">162 mph</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm text-on-secondary-container uppercase mb-1">0-60 mph</p>
+<p class="text-body-md font-bold">3.1s</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm text-on-secondary-container uppercase mb-1">Range (EPA)</p>
+<p class="text-body-md font-bold">315 miles</p>
+</div>
+<div class="p-4 bg-surface-container-low rounded-lg border border-outline-variant">
+<p class="text-label-sm text-on-secondary-container uppercase mb-1">Stock #</p>
+<p class="text-body-md font-bold">CH-99420</p>
+</div>
+</div>
+</section>
+<!-- Description -->
+<section>
+<h3 class="text-headline-md mb-4">Seller's Description</h3>
+<div class="text-body-md text-on-surface-variant leading-relaxed">
+<p class="mb-4">This 2023 Tesla Model 3 Performance is in pristine condition, one owner, and accident-free. It features the Full Self-Driving Capability package and 20" Überturbine Wheels. The Performance trim delivers supercar acceleration and track-ready handling while maintaining the efficiency of an electric vehicle.</p>
+<p>Meticulously maintained and recently detailed, this vehicle still has the factory new-car smell. Includes mobile charging cable, all-weather floor mats, and two key cards. Warranty is fully transferable to the new owner.</p>
+</div>
+</section>
+<!-- Features Accordion (Simplified) -->
+<section>
+<h3 class="text-headline-md mb-6">Key Features</h3>
+<div class="divide-y divide-outline-variant border-y border-outline-variant">
+<div class="py-4 flex justify-between items-center cursor-pointer hover:bg-surface-container-lowest transition-colors px-2">
+<span class="text-body-md font-semibold">Technology &amp; Infotainment</span>
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</div>
+<div class="py-4 flex justify-between items-center cursor-pointer hover:bg-surface-container-lowest transition-colors px-2">
+<span class="text-body-md font-semibold">Safety &amp; Security</span>
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</div>
+<div class="py-4 flex justify-between items-center cursor-pointer hover:bg-surface-container-lowest transition-colors px-2">
+<span class="text-body-md font-semibold">Interior Comfort</span>
+<span class="material-symbols-outlined" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Sidebar (Sticky) -->
+<aside class="w-full lg:w-96">
+<div class="sticky-card bg-surface-container-lowest rounded-xl border border-outline-variant p-6 shadow-sm">
+<div class="mb-6">
+<p class="text-headline-lg text-primary mb-1">$45,900</p>
+<p class="text-on-secondary-container text-body-md">Est. $720/mo with 10% down</p>
+</div>
+<div class="space-y-4 mb-8">
+<button class="w-full bg-primary-container text-on-primary py-4 rounded-lg font-bold text-lg hover:brightness-110 transition-all">
+                            Book Now
+                        </button>
+<button class="w-full border border-primary text-primary py-4 rounded-lg font-bold text-lg hover:bg-primary-fixed transition-all">
+                            Contact Seller
+                        </button>
+</div>
+<div class="border-t border-outline-variant pt-6">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 rounded-full bg-center bg-cover border border-outline-variant" data-alt="A portrait of a professional automotive salesperson, smiling warmly and looking directly at the camera. They are dressed in business casual attire, conveying reliability and expertise. The lighting is bright and modern, set against a blurred background of a clean dealership showroom. The aesthetic is corporate and trustworthy, aligning with the Carhub brand's core values of clarity and professionalism." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA2lE7eHCjm0qzGqEae0cLHt_hhjeuCetEP7L4lISd5e-Qn_1VaEdXzo6wCylqMz7DgPJtmy3XUpiMNutUyldh1d0uscRqnV0FAAwFamBIJn_1UED7Ln0x2HCytoQuo2OiFFzUi-5qkRlwE230hDxZ8b2xWKZ5-jaZedw2jntG95mpJP_v-fQ5pCP4lcg_4jFpgrvzELdToqmZKX7G2L2gGp0ps2UX8uyPVaeNMladQEgbrnOX8Bbobx5Xfo-Foa5fw2wKKeFNOJjY");'></div>
+<div>
+<p class="font-bold text-body-md">San Francisco Tesla</p>
+<div class="flex items-center text-primary-container">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star_half">star_half</span>
+<span class="text-on-secondary-container text-xs ml-1">(48 Reviews)</span>
+</div>
+</div>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-2 text-on-secondary-container text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="verified_user">verified_user</span>
+                                Verified Dealer
+                            </div>
+<div class="flex items-center gap-2 text-on-secondary-container text-sm">
+<span class="material-symbols-outlined text-lg" data-icon="timer">timer</span>
+                                Responds within 1 hour
+                            </div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<!-- Related Listings Section -->
+<section class="mt-20">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h3 class="text-headline-lg">You May Also Like</h3>
+<p class="text-on-secondary-container">Similar electric vehicles in San Francisco</p>
+</div>
+<a class="text-primary font-bold hover:underline" href="#">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-card-gap">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+<div class="h-48 bg-center bg-cover" data-alt="A side-profile image of a white 2022 Tesla Model Y Long Range driving on a scenic coastal road at dusk. The warm golden-hour lighting highlights the car's sleek form and creates a sense of luxury and freedom. The surrounding landscape is softly blurred to keep the focus on the vehicle, maintaining a high-performance and aspirational mood consistent with the Carhub brand's premium positioning." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuASia2-jO604nbjGPI2pZRHTgL4QyzJQvsnzQ7wRDx36Bvhr5rn4dvLvSrwt8yRWESxhkopP7Jnlttztx844GXpM2MxYj0hpR_exML9EUosw6Q18rvNeZej0vc06OBEEJPSMxNidcuYGwS8vVXX30wn7y9d4oPXxlsg1DwHnlJwrP5hfujhE8jq4YVvCsCg53C3rHXn0p_dE0WhXdeAlkYa8x_bZrMG9rsmfvZRmBU5BW-N8Wu-PeD-WdyJ33XbO6vaLJ1BOWsp5yI");'></div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-body-lg group-hover:text-primary transition-colors">2022 Tesla Model Y</h4>
+<p class="text-primary font-black text-body-lg">$41,500</p>
+</div>
+<p class="text-on-secondary-container text-sm mb-4">Long Range • 18,200 miles</p>
+<div class="flex gap-4 border-t border-outline-variant pt-4 text-xs text-on-secondary-container">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="bolt">bolt</span> Electric</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="settings">settings</span> Auto</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+<div class="h-48 bg-center bg-cover" data-alt="A front view of a deep blue 2023 Polestar 2 parked in a minimalist, concrete underground parking structure with sharp, cool-toned studio lighting. The high-contrast environment emphasizes the car's modern, technical aesthetics and bold design details. The overall style is clean, corporate, and technologically advanced, echoing the premium visual identity of the Carhub marketplace." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAM64eBiO1xIUHjHJGQO5k5emcLNQT-zwO-emHJYb0DdPsOmj-90r6tubtAlV_DzS7ISA3W9hS9IrtOBTllp9DIJtaiDlHRo5Oa0qRwfcedhVH0xS4LnpDQUNfagmcdH5xePyWtrZMKKjuBkl3YDTWeHXtJoN-sT6GCHY1kRCfUeVZvnTEa_8jDQXYkFNdRtkmj6xj-JW-TgkaDkcUSvgDv0vJgvR0EP-b2J4WXEOcQB2s7Rg5j7RDwbW9jOpUjEvBVrKrz6GYyEQQ");'></div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-body-lg group-hover:text-primary transition-colors">2023 Polestar 2</h4>
+<p class="text-primary font-black text-body-lg">$38,900</p>
+</div>
+<p class="text-on-secondary-container text-sm mb-4">Dual Motor • 9,400 miles</p>
+<div class="flex gap-4 border-t border-outline-variant pt-4 text-xs text-on-secondary-container">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="bolt">bolt</span> Electric</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="settings">settings</span> Auto</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden hover:shadow-lg transition-shadow group cursor-pointer">
+<div class="h-48 bg-center bg-cover" data-alt="A 2021 Porsche Taycan 4S in a striking carmine red color, captured at a wide angle in front of a sleek, glass-walled modern office building. The midday sun creates crisp shadows and bright highlights on the car's dynamic surface. The setting communicates success, efficiency, and elite performance, perfectly fitting the brand's authoritative and sophisticated persona while utilizing the palette's core red-orange tones." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCzJVimRmQ3a3PnrFxTBAchycrQLI93wi3PmCowyLS5afdd4J-GX-lGMeqfdEiLfi5PqTTmW-AP1fcoGRPtNd6RURFdUBS8gaFsdE8bZ4NT-sgljvbGqfww1f0kdoNujeDtzKGb5sCxBnUiHMaLrFKyzXsSyGazJXXXKnAUXshMK3WHqRPaFbXD7SEdJPyvIGWqQVt_UQQNde8OrcfVpzohCjYFjUiBfD6bbpMPysXhwJVgLgBuamI6an4Eo7MAL9-acZojJr3TT54");'></div>
+<div class="p-5">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-bold text-body-lg group-hover:text-primary transition-colors">2021 Porsche Taycan</h4>
+<p class="text-primary font-black text-body-lg">$72,000</p>
+</div>
+<p class="text-on-secondary-container text-sm mb-4">4S • 22,000 miles</p>
+<div class="flex gap-4 border-t border-outline-variant pt-4 text-xs text-on-secondary-container">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="bolt">bolt</span> Electric</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-base" data-icon="settings">settings</span> Auto</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-on-background text-surface py-16">
+<div class="max-w-[1280px] mx-auto px-4 lg:px-40 grid grid-cols-1 md:grid-cols-4 gap-10">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 text-surface mb-6">
+<svg class="size-6" fill="currentColor" viewbox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+<path clip-rule="evenodd" d="M12.0799 24L4 19.2479L9.95537 8.75216L18.04 13.4961L18.0446 4H29.9554L29.96 13.4961L38.0446 8.75216L44 19.2479L35.92 24L44 28.7521L38.0446 39.2479L29.96 34.5039L29.9554 44H18.0446L18.04 34.5039L9.95537 39.2479L4 28.7521L12.0799 24Z" fill-rule="evenodd"></path>
+</svg>
+<h2 class="text-xl font-bold tracking-tight">Carhub</h2>
+</div>
+<p class="text-on-secondary-fixed-variant text-sm leading-relaxed">The premier destination for buying and selling high-performance vehicles. Trust, transparency, and technology driven.</p>
+</div>
+<div>
+<h4 class="font-bold mb-4">Shop</h4>
+<ul class="space-y-2 text-on-secondary-fixed-variant text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Used Cars</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">New Cars</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Auctions</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Financing</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4">Company</h4>
+<ul class="space-y-2 text-on-secondary-fixed-variant text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">About Us</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Careers</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Contact</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Blog</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-4">Subscribe</h4>
+<p class="text-on-secondary-fixed-variant text-sm mb-4">Get the latest listings and market insights.</p>
+<div class="flex gap-2">
+<input class="bg-inverse-surface border-none rounded-lg px-4 py-2 text-sm flex-1 focus:ring-1 focus:ring-primary" placeholder="Email" type="email"/>
+<button class="bg-primary text-white p-2 rounded-lg">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+<div class="max-w-[1280px] mx-auto px-4 lg:px-40 mt-16 pt-8 border-t border-secondary-container/10 flex flex-col md:flex-row justify-between items-center text-xs text-on-secondary-fixed-variant gap-4">
+<p>© 2024 Carhub Inc. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="hover:text-primary transition-colors" href="#">Cookie Settings</a>
+</div>
+</div>
+</footer>
+</body></html>
